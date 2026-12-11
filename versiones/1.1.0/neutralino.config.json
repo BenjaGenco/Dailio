@@ -1,0 +1,38 @@
+{
+  "$schema": "https://raw.githubusercontent.com/neutralinojs/neutralinojs/main/schemas/neutralino.config.schema.json",
+  "applicationId": "benjamin.dailio",
+  "applicationName": "Dailio",
+  "version": "1.1.0",
+  "defaultMode": "window",
+  "port": 0,
+  "documentRoot": "/resources/",
+  "url": "/",
+  "enableServer": true,
+  "enableNativeAPI": true,
+  "tokenSecurity": "one-time",
+  "injectGlobals": true,
+  "logging": { "enabled": false, "writeToLogFile": false },
+  "nativeAllowList": ["app.*", "os.*", "filesystem.*", "window.*", "debug.log"],
+  "modes": {
+    "window": {
+      "title": "Dailio",
+      "width": 1100,
+      "height": 820,
+      "minWidth": 420,
+      "minHeight": 500,
+      "center": true,
+      "icon": "/resources/icono.png",
+      "resizable": true,
+      "useSavedState": true,
+      "exitProcessOnClose": false,
+      "enableInspector": false
+    }
+  },
+  "cli": {
+    "binaryName": "dailio",
+    "resourcesPath": "/resources/",
+    "clientLibrary": "/resources/neutralino.js",
+    "binaryVersion": "6.10.0",
+    "clientVersion": "6.10.0"
+  }
+}

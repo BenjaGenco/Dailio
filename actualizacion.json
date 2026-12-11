@@ -1,0 +1,77 @@
+{
+    "app":  "benjamin.dailio",
+    "version":  "1.1.0",
+    "fecha":  "2026-12-11",
+    "novedades":  [
+                      "Hábitos para dejar, con plata ahorrada.",
+                      "Tira de la semana, vista Semana en grilla, rachas a la vista y momentos del día.",
+                      "Saltar un hábito, día libre y modo vacaciones sin cortar rachas.",
+                      "Ánimo y nota del día, diario y resumen semanal.",
+                      "Ideas automáticas, 17 logros, retos, festejos por rachas y sonidos.",
+                      "Mapa de calor de 1 año, mes a mes, total acumulado, resumen del año e imagen para compartir.",
+                      "Temporizador para hábitos en minutos.",
+                      "Recordatorios por hábito y resumen diario.",
+                      "Se actualiza solo: avisa cuando hay una versión nueva y la instala de un toque (si algo falla, vuelve a la anterior).",
+                      "Programa: modo mini siempre arriba, bandeja del sistema con marcado rápido, iniciar con Windows, copias automáticas (también en OneDrive) y una sola ventana abierta a la vez.",
+                      "Bienvenida con ideas de un toque, deshacer al borrar, exportar a Excel, atajos de teclado y 2 temas nuevos."
+                  ],
+    "base":  "versiones/1.1.0/",
+    "archivos":  [
+                     {
+                         "ruta":  "icono.png",
+                         "bytes":  3606,
+                         "sha256":  "170d6f2802746c429ce4fa1d4d740a7520090cf01e1ad33c4251f01e859ec42c"
+                     },
+                     {
+                         "ruta":  "index.html",
+                         "bytes":  7464,
+                         "sha256":  "9a37cb8fbc80d037d0a4619db79442df2fcf5f2bb8d740e30e33d8953ab8c42b"
+                     },
+                     {
+                         "ruta":  "js/app.js",
+                         "bytes":  82336,
+                         "sha256":  "c073130897106e4d4ca8afac2bfa6836a7c98e5c20bc45cbbf82c2e1e6eca2aa"
+                     },
+                     {
+                         "ruta":  "js/boot.js",
+                         "bytes":  2736,
+                         "sha256":  "d0427afd0b3a189599218e042b0d93aa96d10b9a07ea6bcb0967e96efbc40991"
+                     },
+                     {
+                         "ruta":  "js/charts.js",
+                         "bytes":  14752,
+                         "sha256":  "f7ec23b03a1f8e6db1feba148a131bbbf16692b21f03f30aca8a4245201bf01f"
+                     },
+                     {
+                         "ruta":  "js/core.js",
+                         "bytes":  51203,
+                         "sha256":  "70b292874200a864574d6ead8fdbeefebd93d5918e368259896f288ec2c73f7d"
+                     },
+                     {
+                         "ruta":  "js/share.js",
+                         "bytes":  12784,
+                         "sha256":  "9ce1ab1812eca7729a1350d0cc166ceda88a64cb84ce794d52561bfc2f5ab0f8"
+                     },
+                     {
+                         "ruta":  "js/views.js",
+                         "bytes":  51606,
+                         "sha256":  "928df5c582284786ec2f5b6426c300cc72836a3b1c4a4963abb74cc1412d5e5d"
+                     },
+                     {
+                         "ruta":  "neutralino.config.json",
+                         "bytes":  1072,
+                         "sha256":  "1b8045e5320bc2c8586333c61f5065f1883de43db3cd36e45183812ed5b5398e"
+                     },
+                     {
+                         "ruta":  "neutralino.js",
+                         "bytes":  17648,
+                         "sha256":  "ac91fd1f4c42c0ac780bddd1ad4e971c209fa5d5f0d08fbab02ef8ca89ec119c"
+                     },
+                     {
+                         "ruta":  "styles.css",
+                         "bytes":  38621,
+                         "sha256":  "9a72b706a929017b31485c388fbd21a7f9e080770db86574e600d50196da72e1"
+                     }
+                 ],
+    "descarga":  "https://github.com/BenjaGenco/Dailio/releases/latest"
+}
