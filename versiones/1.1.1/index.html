@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dailio</title>
+  <link rel="icon" href="icono.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">✓</span>
+      <span class="brand-name">Dailio</span>
+    </div>
+    <div class="top-right">
+    <nav class="tabs" aria-label="Secciones">
+      <button class="tab" data-view="hoy" title="Hoy (H)">Hoy</button>
+      <button class="tab" data-view="stats" title="Estadísticas (E)">Estadísticas</button>
+      <button class="tab" data-view="habitos" title="Hábitos (G)">Hábitos</button>
+      <button class="tab" data-view="ajustes" title="Ajustes (A)">Ajustes</button>
+    </nav>
+    <button type="button" class="icon-btn ghost" id="miniBtn" data-action="mini-enter" title="Modo mini: una ventanita fija arriba de todo con los hábitos de hoy" aria-label="Modo mini" hidden>📌</button>
+    </div>
+  </header>
+
+  <main id="app" class="container"></main>
+
+  <!-- Formulario de hábito -->
+  <dialog id="habitDialog" class="modal" aria-labelledby="habitDialogTitle">
+    <form id="habitForm" method="dialog" autocomplete="off" novalidate>
+      <div class="modal-head">
+        <h2 id="habitDialogTitle">Nuevo hábito</h2>
+        <button type="button" class="icon-btn ghost" data-action="close-dialog" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="field" id="templatesField">
+        <span>Ideas rápidas <small class="light">(tocá una para completar el formulario)</small></span>
+        <div class="templates" id="templates"></div>
+      </div>
+
+      <div class="field">
+        <span>¿Qué querés hacer?</span>
+        <div class="segmented wide">
+          <label><input type="radio" name="goal" value="build" checked><span>✅ Crear un hábito</span></label>
+          <label><input type="radio" name="goal" value="quit"><span>🚫 Dejar / evitar algo</span></label>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <label class="field emoji-field">
+          <span>Ícono</span>
+          <input name="emoji" maxlength="8" placeholder="💧">
+        </label>
+        <label class="field grow">
+          <span>Nombre</span>
+          <input name="name" maxlength="60" placeholder="Ej: Tomar agua">
+        </label>
+      </div>
+      <div class="emoji-picks" id="emojiPicks"></div>
+
+      <div class="field">
+        <span>Color</span>
+        <div class="swatches" id="habitColors"></div>
+      </div>
+
+      <div class="field">
+        <span>Cómo se mide</span>
+        <div class="segmented">
+          <label><input type="radio" name="type" value="check" checked><span id="typeCheckLabel">Sí / No</span></label>
+          <label><input type="radio" name="type" value="count"><span id="typeCountLabel">Cantidad</span></label>
+        </div>
+        <p class="hint" id="typeHint"></p>
+      </div>
+
+      <div class="field-row" id="countFields">
+        <label class="field">
+          <span id="targetLabel">Meta diaria</span>
+          <input name="target" type="number" min="0.01" max="100000" step="any" value="8">
+        </label>
+        <label class="field grow">
+          <span>Unidad</span>
+          <input name="unit" maxlength="20" placeholder="vasos, minutos, páginas…">
+        </label>
+        <label class="field step-field">
+          <span>Sumar de a</span>
+          <input name="step" type="number" min="0.01" max="100000" step="any" value="1">
+        </label>
+      </div>
+
+      <div class="field">
+        <span>Frecuencia</span>
+        <div class="segmented">
+          <label><input type="radio" name="freq" value="daily" checked><span>Todos los días</span></label>
+          <label><input type="radio" name="freq" value="days"><span>Días específicos</span></label>
+          <label id="weeklyOption"><input type="radio" name="freq" value="weekly"><span>Veces por semana</span></label>
+        </div>
+      </div>
+
+      <div class="field" id="daysField">
+        <span>¿Qué días?</span>
+        <div class="day-chips" id="dayChips"></div>
+      </div>
+
+      <label class="field" id="timesField">
+        <span>Veces por semana</span>
+        <input name="times" type="number" min="1" max="7" value="3">
+      </label>
+
+      <div class="field">
+        <span>Momento del día</span>
+        <div class="segmented" id="slotOptions"></div>
+      </div>
+
+      <label class="field" id="reminderRow">
+        <span>Recordatorio <small class="light">(opcional)</small></span>
+        <div class="inline">
+          <input name="reminder" type="time" class="time-input">
+          <small class="light">Te avisa a esa hora si todavía no lo hiciste.</small>
+        </div>
+      </label>
+
+      <label class="field" id="challengeField">
+        <span>🎯 Reto <small class="light">(opcional)</small></span>
+        <div class="inline">
+          <select name="challenge" class="select">
+            <option value="0">Sin reto</option>
+            <option value="7">7 días</option>
+            <option value="21">21 días</option>
+            <option value="30">30 días</option>
+            <option value="66">66 días</option>
+            <option value="100">100 días</option>
+          </select>
+          <small class="light" id="challengeHint">Cumplilo esa cantidad de días (no hace falta que sean seguidos).</small>
+        </div>
+      </label>
+
+      <label class="field" id="savingField">
+        <span>💰 ¿Cuánta plata te gastabas por día en esto? <small class="light">(opcional)</small></span>
+        <div class="inline">
+          <span class="money-prefix">$</span>
+          <input name="saving" type="number" min="0" max="10000000" step="any" placeholder="Ej: 3000" class="money-input">
+          <small class="light">Así ves cuánto vas ahorrando.</small>
+        </div>
+      </label>
+
+      <label class="field">
+        <span>¿Para qué lo hacés? <small class="light">(opcional, te lo recordamos en Estadísticas y en los avisos)</small></span>
+        <input name="why" maxlength="140" placeholder="Ej: Para tener más energía a la tarde">
+      </label>
+
+      <p class="form-error" id="formError" role="alert" hidden></p>
+
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" data-action="close-dialog">Cancelar</button>
+        <button type="submit" class="btn primary" value="save">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Ayuda, novedades -->
+  <dialog id="infoDialog" class="modal info">
+    <div class="info-wrap">
+      <button type="button" class="icon-btn ghost info-close" data-action="close-dialog" aria-label="Cerrar">✕</button>
+      <div id="infoBody"></div>
+      <div class="modal-actions"><button type="button" class="btn primary" data-action="close-dialog">Entendido</button></div>
+    </div>
+  </dialog>
+
+  <input type="file" id="importInput" accept="application/json,.json" hidden>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- neutralino.js y boot.js solo hacen algo cuando corre como programa -->
+  <script src="neutralino.js"></script>
+  <script src="js/boot.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/share.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

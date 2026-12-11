@@ -1,21 +1,11 @@
 {
     "app":  "benjamin.dailio",
-    "version":  "1.1.0",
+    "version":  "1.1.1",
     "fecha":  "2026-12-11",
     "novedades":  [
-                      "Hábitos para dejar, con plata ahorrada.",
-                      "Tira de la semana, vista Semana en grilla, rachas a la vista y momentos del día.",
-                      "Saltar un hábito, día libre y modo vacaciones sin cortar rachas.",
-                      "Ánimo y nota del día, diario y resumen semanal.",
-                      "Ideas automáticas, 17 logros, retos, festejos por rachas y sonidos.",
-                      "Mapa de calor de 1 año, mes a mes, total acumulado, resumen del año e imagen para compartir.",
-                      "Temporizador para hábitos en minutos.",
-                      "Recordatorios por hábito y resumen diario.",
-                      "Se actualiza solo: avisa cuando hay una versión nueva y la instala de un toque (si algo falla, vuelve a la anterior).",
-                      "Programa: modo mini siempre arriba, bandeja del sistema con marcado rápido, iniciar con Windows, copias automáticas (también en OneDrive) y una sola ventana abierta a la vez.",
-                      "Bienvenida con ideas de un toque, deshacer al borrar, exportar a Excel, atajos de teclado y 2 temas nuevos."
+                      "Windows muestra la versión correcta de Dailio en «Aplicaciones instaladas» después de cada actualización."
                   ],
-    "base":  "versiones/1.1.0/",
+    "base":  "versiones/1.1.1/",
     "archivos":  [
                      {
                          "ruta":  "icono.png",
@@ -29,8 +19,8 @@
                      },
                      {
                          "ruta":  "js/app.js",
-                         "bytes":  82336,
-                         "sha256":  "c073130897106e4d4ca8afac2bfa6836a7c98e5c20bc45cbbf82c2e1e6eca2aa"
+                         "bytes":  83655,
+                         "sha256":  "0454135bd9270f02deb4f1cd66c78690c3fdec1d15e788c568360cef1fbfef02"
                      },
                      {
                          "ruta":  "js/boot.js",
@@ -44,8 +34,8 @@
                      },
                      {
                          "ruta":  "js/core.js",
-                         "bytes":  51203,
-                         "sha256":  "70b292874200a864574d6ead8fdbeefebd93d5918e368259896f288ec2c73f7d"
+                         "bytes":  51754,
+                         "sha256":  "013df96c15abdd47cd29ea80ac45562d98b1587f0a3bda36f867c1f879482595"
                      },
                      {
                          "ruta":  "js/share.js",
@@ -60,7 +50,7 @@
                      {
                          "ruta":  "neutralino.config.json",
                          "bytes":  1072,
-                         "sha256":  "1b8045e5320bc2c8586333c61f5065f1883de43db3cd36e45183812ed5b5398e"
+                         "sha256":  "906a3d4aacdf21b3f02b7b8e1215628aca4dbfe37e60fb8444e4106d5909cc5e"
                      },
                      {
                          "ruta":  "neutralino.js",
